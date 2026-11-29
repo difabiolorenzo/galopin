@@ -1,0 +1,43 @@
+{
+  "short_name": "Galopin",
+  "name": "Galopin",
+  "theme_color": "#15131c",
+  "background_color": "#15131c",
+  "display": "standalone",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./src/img/icon/galopin-app-icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    },
+    {
+      "src": "./src/img/icon/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "./src/img/icon/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "./src/img/icon/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./src/img/icon/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [],
+  "start_url": "index.html",
+  "description": "Jeux de soirée entre amis, hors ligne"
+}

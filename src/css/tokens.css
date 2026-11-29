@@ -1,0 +1,137 @@
+/* Galopin — tokens de la charte (référence : artefact « Galopin - Design System », renvoi dans docs/dev/reflexion/redesign/charte.md).
+   Valeurs v3 (2026-10-22).
+   Thème Nuit par défaut (et sur tout élément [data-bs-theme="dark"], comme l'écran de jeu), Jour sous
+   [data-bs-theme="light"] : le thème des menus suit le réglage du jeu (système par défaut).
+   Les composants lisent ces variables ; ne pas y mettre de valeur en dur ailleurs. */
+:root,
+[data-bs-theme="dark"] {
+  --ground: #15131C;
+  --surface: #211E2B;
+  --surface-raised: #2C2838;
+  --border: #3A3547;
+  --border-strong: #5A5468;
+  --ink: #F4F1EA;
+  --ink-muted: #A9A3B8;
+  --ink-subtle: #8E879E;
+  --accent: #FFC107;
+  --on-accent: #1A1400;
+  --accent-text: #FFC107;
+  --success: #3DDC84;
+  --danger-text: #FF7A7E;
+  --paper: #F4ECDD;
+  --paper-line: #CBBFA8;
+  --paper-ink: #1A1714;
+  --paper-ink-muted: #5B5247;
+  --fam-action: #3DDC84;
+  --fam-action-ink: #0B2A17;
+  --fam-parole: #5AB8FF;
+  --fam-parole-ink: #06223A;
+  --fam-collectif: #B48CFF;
+  --fam-collectif-ink: #23123F;
+  --fam-manche: #FF9F43;
+  --fam-manche-ink: #3A1C00;
+  --fam-regle: #FFD84D;
+  --fam-regle-ink: #3A2E00;
+  --fam-culsec: #FF5A5F;
+  --fam-culsec-ink: #3A0507;
+  --card-overlay: rgba(0,0,0,0.1);
+  --card-track: rgba(0,0,0,0.14);
+  --card-shadow: none;
+  --card-edge: var(--paper);
+  --tile-pink: #FF8AC4;
+  --tile-pink-ink: #3D0A28;
+  --tile-cobalt: #2F4BFF;
+  --tile-cobalt-ink: #FFFFFF;
+  --tile-night: #1B0544;
+  --tile-night-ink: #FFCC00;
+  /* Question (fond violet) et La Chaîne (fond cobalt) : écrans sombres quel que soit le thème (maquette « Galopin — Redesign La Chaîne & Question ») */
+  --quiz-ground: var(--tile-night);
+  --quiz-surface: #2A1060;
+  --quiz-line: #4A2A90;
+  --quiz-line-soft: #3A1F7A;
+  --quiz-ink: #F4F1EA;
+  --quiz-ink-muted: #C9B8F0;
+  --quiz-buzzer: var(--tile-night-ink);
+  --quiz-buzzer-ink: #241000;
+  --chaine-ink: var(--quiz-ink);
+  --chaine-ground: #0B1450;
+  --chaine-line: #2E3A8C;
+  --chaine-ink-muted: #B9C6FF;
+  --chaine-ink-dim: #8791C8; /* valeurs des maillons pas encore atteints (5,6:1 sur chaine-ground) */
+  --chaine-link-on: #8FA4FF;
+  --chaine-link-off: #26317A;
+  --verdict-wrong: #FF7A7E; /* « Faux » de Question et La Chaîne : contour et texte, sur fond sombre */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-xs: 3px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 18px;
+  --radius-card: 22px;
+  --radius-pill: 999px;
+  --size-touch: 44px;
+  --size-nav: 64px;
+  --size-cta: 58px;
+  --font-logo: Poppins, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-sans: Poppins, "Segoe UI", system-ui, sans-serif;
+}
+
+[data-bs-theme="light"] {
+  --ground: #F6F4F9;
+  --surface: #FFFFFF;
+  --surface-raised: #ECE8F2;
+  --border: #D6D0E0;
+  --border-strong: #A79FB5;
+  --ink: #1B1823;
+  --ink-muted: #5E576C;
+  --ink-subtle: #6F687D;
+  --accent-text: #7A5600;
+  --success: #1E8A4C;
+  --danger-text: #B3261E;
+  --card-shadow: 0 1px 2px rgba(20,16,30,0.06), 0 4px 14px rgba(20,16,30,0.05);
+  --card-edge: var(--paper-line);
+}
+
+/* ---------- Base de la page (remplace le reboot de Bootstrap) : chargée en premier, sélecteurs d'éléments que les classes .pk-* et main.css surchargent ---------- */
+*, ::before, ::after { box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) { :root { scroll-behavior: smooth; } }
+body { margin: 0; font-family: var(--font-sans); font-size: 1rem; font-weight: 400; line-height: 1.5; color: var(--ink); background-color: var(--ground); -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, h4, h5, h6 { margin: 0 0 .5rem; font-weight: 500; line-height: 1.2; color: var(--ink); }
+h1 { font-size: calc(1.375rem + 1.5vw); }
+h2 { font-size: calc(1.325rem + .9vw); }
+h3 { font-size: calc(1.3rem + .6vw); }
+h4 { font-size: calc(1.275rem + .3vw); }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; }
+@media (min-width: 1200px) { h1 { font-size: 2.5rem; } h2 { font-size: 2rem; } h3 { font-size: 1.75rem; } h4 { font-size: 1.5rem; } }
+p { margin: 0 0 1rem; }
+ol, ul { margin: 0 0 1rem; padding-left: 2rem; }
+:is(ol, ul) :is(ol, ul) { margin-bottom: 0; }
+b, strong { font-weight: bolder; }
+small { font-size: .875em; }
+a { color: var(--accent-text); }
+code, kbd { font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .875em; }
+kbd { padding: .1875rem .375rem; border-radius: var(--radius-xs); background: var(--ink); color: var(--ground); }
+img, svg { vertical-align: middle; }
+table { border-collapse: collapse; }
+th { text-align: inherit; }
+label { display: inline-block; }
+button { border-radius: 0; }
+button:focus:not(:focus-visible) { outline: 0; }
+input, button, select, textarea { margin: 0; font-family: inherit; font-size: inherit; line-height: inherit; }
+button, select { text-transform: none; }
+button, [type="button"], [type="submit"] { -webkit-appearance: button; }
+button:not(:disabled), [role="button"] { cursor: pointer; }
+[type="search"] { -webkit-appearance: textfield; outline-offset: -2px; }
+::-webkit-search-decoration { -webkit-appearance: none; }
+::file-selector-button { font: inherit; -webkit-appearance: button; }
+summary { display: list-item; cursor: pointer; }
+output { display: inline-block; }
+[hidden] { display: none !important; }

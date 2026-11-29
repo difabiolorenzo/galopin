@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300">
+  <filter id="grain-texture" x="0%" y="0%" width="100%" height="100%">
+    <!-- 1. Bruit fractal très serré (baseFrequency élevé pour un grain fin) -->
+    <feTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="2" stitchTiles="stitch" result="noise" />
+    
+    <!-- 2. Conversion en noir et blanc -->
+    <feColorMatrix type="saturate" values="0" result="mono" />
+    
+    <!-- 3. Contraste renforcé pour durcir le grain (effet de seuil) -->
+    <feComponentTransfer in="mono" result="grain">
+      <feFuncR type="linear" slope="3" intercept="-1" />
+      <feFuncG type="linear" slope="3" intercept="-1" />
+      <feFuncB type="linear" slope="3" intercept="-1" />
+    </feComponentTransfer>
+  </filter>
+
+  <!-- Fond (remplacez #2563eb par la couleur de votre choix, ou supprimez le rect pour du transparent) -->
+  <!-- <rect width="100%" height="100%" fill="#ccc" /> -->
+
+  <!-- Application du grain en superposition -->
+  <rect width="100%" height="100%" filter="url(#grain-texture)" opacity="0.2" style="mix-blend-mode: overlay;" />
+</svg>

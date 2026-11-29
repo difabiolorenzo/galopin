@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="manifest" href="./Manifest.webmanifest">
+        <link rel="icon" type="image/svg+xml" href="./src/img/icon/galopin-app-icon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="./src/img/icon/icon-32.png" />
+        <link rel="apple-touch-icon" href="./src/img/icon/icon-180.png" />
+        <title>Galopin</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#E7BB00" />
+        <meta name="description" content="Jeux de soirée Galopin" id="meta_description">
+
+        <link rel="stylesheet" href="./src/css/tokens.css">
+        <link rel="stylesheet" href="./src/css/components.css">
+        <link rel="stylesheet" type="text/css" href="./src/css/main.css">
+
+        <script type="text/javascript" defer src="./src/js/ui.js"></script>
+
+        <script type="text/javascript" defer src="./src/js/rng.js"></script>
+        <script type="text/javascript" defer src="./src/js/types.js"></script>
+        <script type="text/javascript" defer src="./src/js/cards.js"></script>
+        <script type="text/javascript" defer src="./src/js/catalog.js"></script>
+        <script type="text/javascript" defer src="./src/js/cookie.js"></script>
+        <script type="text/javascript" defer src="./src/js/format.js"></script>
+        <script type="text/javascript" defer src="./src/js/players.js"></script>
+        <script type="text/javascript" defer src="./src/js/ingame.js"></script>
+        <script type="text/javascript" defer src="./src/js/dbmanager.js"></script>
+        <script type="text/javascript" defer src="./src/js/external.js"></script>
+        <script type="text/javascript" defer src="./src/js/quiz_questions.js"></script>
+        <script type="text/javascript" defer src="./src/js/quiz.js"></script>
+        <script type="text/javascript" defer src="./src/js/galopin.js"></script>
+        <script type="text/javascript" defer src="./src/js/chaine.js"></script>
+        <script type="text/javascript" defer src="./src/js/main.js"></script>
+        <script type="text/javascript" defer src="./src/js/lang/fr.js"></script>
+        <script type="text/javascript" defer src="./src/js/lang/it.js"></script>
+        <script type="text/javascript" defer src="./src/js/lang/en.js"></script>
+        <script type="text/javascript" defer src="./src/js/lang/de.js"></script>
+        <script type="text/javascript" defer src="./src/js/lang/es.js"></script>
+        <script type="text/javascript" defer src="./src/js/lang/pt.js"></script>
+        <script type="text/javascript" defer src="./src/js/lang.js"></script>
+    </head>
+    <body onload="init()">
+        <noscript>
+            <div class="noscript_alert" role="alert">
+                <p><strong>Galopin a besoin de JavaScript.</strong> Active JavaScript dans ton navigateur puis recharge la page.</p>
+                <p lang="en"><strong>Galopin needs JavaScript.</strong> Enable JavaScript in your browser, then reload the page.</p>
+            </div>
+        </noscript>
+        <a class="pk-sr pk-sr--focusable" id="skip_to_content" href="#principal">Aller au contenu</a>
+        <!-- Premier lancement : prévention et cookies (maquette 1, écran 7 ; style charte v2) -->
+        <dialog class="pk-dialog pk-dialog--full-sm welcome_modal" id="safety_and_cookie_modal" aria-labelledby="text_prevention_warning">
+            <div class="pk-dialog__body welcome_body">
+                <div class="welcome_deck" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                <h2 class="pk-sr" id="text_prevention_warning">text_prevention_warning</h2>
+                <p class="welcome_logo" aria-hidden="true">GALOPIN</p>
+                <p class="welcome_tagline" id="text_welcome_tagline">text_welcome_tagline</p>
+                <ul class="welcome_points">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l-2 18H8z"/><path d="M7 9h10"/></svg><span id="text_welcome_point_water">text_welcome_point_water</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="text_welcome_point_privacy">text_welcome_point_privacy</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2-1.6M2 9.5a15 15 0 0 1 4.6-2.9M22 9.5A15 15 0 0 0 12 5.5"/><path d="M12 20h.01"/></svg><span id="text_welcome_point_offline">text_welcome_point_offline</span></li>
+                </ul>
+                <details class="welcome_details">
+                    <summary id="text_welcome_details">text_welcome_details</summary>
+                    <p id="text_prevention_text_0">text_prevention_text_0</p>
+                    <p id="text_prevention_text_1">text_prevention_text_1</p>
+                    <p id="text_prevention_text_2">text_prevention_text_2</p>
+                    <p id="text_prevention_text_3">text_prevention_text_3</p>
+                    <p><a id="text_prevention_information_website_text">text_prevention_information_website_text</a><a href="https://www.alcool-info-service.fr/" id="text_prevention_information_website">text_prevention_information_website</a></p>
+                    <p id="text_herge_bt">herge_bt</p>
+                    <div id="herge_bt_display_cookies" hidden>
+                        <div id="herge_bt_display_cookies_placeholder" hidden></div>
+                    </div>
+                    <a id="galopin_version_safety" href="https://github.com/difabiolorenzo/galopin/commits/master">Javascript Désactivé :'(</a>
+                </details>
+            </div>
+            <div class="pk-dialog__footer welcome_footer">
+                <button type="button" id="herge_bt_accept" class="pk-btn pk-btn--primary pk-btn--lg pk-btn--block" data-bs-dismiss="modal" onclick="manageHergeBTChoice(true, false)">herge_bt_accept</button>
+                <p class="welcome_help">Alcool Info Service · <a id="text_prevention_call_text">text_prevention_call_text</a><i id="text_prevention_number">text_prevention_number</i> <code id="text_prevention_number_modality">text_prevention_number_modality</code></p>
+                <button type="button" id="herge_bt_deny" class="welcome_deny" data-bs-dismiss="modal" onclick="manageHergeBTChoice(false, true)">herge_bt_deny</button>
+            </div>
+        </dialog>
+
+        <dialog class="pk-dialog pk-dialog--center file_warning" id="modal_file_protocol_warning" aria-labelledby="file_protocol_warning_title" data-bs-backdrop="static" data-bs-keyboard="false">
+            <div class="pk-dialog__header">
+                <i class="pk-icon pk-icon--exclamation-triangle confirm_icon" aria-hidden="true"></i>
+                <h2 class="pk-dialog__title" id="file_protocol_warning_title">file_protocol_warning_title</h2>
+            </div>
+            <div class="pk-dialog__body">
+                <p id="file_protocol_warning_text">file_protocol_warning_text</p>
+            </div>
+            <div class="pk-dialog__footer">
+                <button type="button" id="file_protocol_warning_ok" class="pk-btn pk-btn--primary" data-bs-dismiss="modal">file_protocol_warning_ok</button>
+            </div>
+        </dialog>
+
+        <dialog class="pk-dialog pk-dialog--full-sm settings_modal players_modal" id="modal_player_menu" aria-labelledby="text_modal_player_menu_title">
+            <div class="pk-dialog__header settings_header">
+                <button type="button" class="pk-icon-btn settings_close" data-bs-dismiss="modal" aria-label="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                <h2 class="pk-dialog__title settings_title" id="text_modal_player_menu_title">text_modal_player_menu_title</h2>
+                <span class="players_count"><span id="menu_player_count">0</span> <span id="menu_player_count_label">menu_player_count_label</span></span>
+            </div>
+
+            <div class="pk-dialog__body settings_body">
+                <!-- Joueurs (disposition de la maquette 1, style de la charte v2) -->
+                <form class="players_add" action="javascript:void(0);" onsubmit="addPlayer(menu_player_input.value); return false;">
+                    <label class="pk-sr" id="menu_player_input_label" for="menu_player_input">Entre le nom du joueur</label>
+                    <input id="menu_player_input" type="text" class="pk-input players_add_input" maxlength="50" autocomplete="off">
+                    <button id="text_menu_add" type="submit" class="players_add_btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                </form>
+                <button class="pk-btn pk-btn--secondary pk-btn--sm" hidden id="debug_button_add_player" onclick="DEBUG_RandomPlayer(1)">DEBUG_RandomPlayer(1)</button>
+                <button class="pk-btn pk-btn--secondary pk-btn--sm" hidden id="debug_button_quit_debug" onclick="DEBUG_carthage(false)">HolosphereDisconnect</button>
+
+                <div id="menu_player_team_option" class="settings_list">
+                    <div class="settings_row">
+                        <label class="settings_label players_team_toggle" for="menu_player_switch_team_mode">
+                            <span id="menu_player_switch_team_mode_text">menu_player_switch_team_mode_text</span>
+                            <span class="settings_sub" id="menu_player_switch_team_mode_alert">menu_player_switch_team_mode_alert</span>
+                        </label>
+                        <input class="pk-switch" type="checkbox" role="switch" id="menu_player_switch_team_mode" onchange="setTeamMode(this.checked)">
+                    </div>
+                </div>
+
+                <!-- Mode équipes : deux colonnes, nom d'équipe modifiable -->
+                <div id="menu_player_team_placeholder" hidden>
+                    <h3 id="menu_player_team_name_title" class="pk-sr">menu_player_team_name_title</h3>
+                    <div class="players_teams">
+                        <div class="players_team players_team--1">
+                            <div class="players_team_head">
+                                <input id="menu_player_team_1_name" type="text" class="players_team_name" maxlength="30" onchange="setTeamName('team_1', this.value)">
+                                <span class="players_team_count" id="menu_player_team_1_count">0</span>
+                            </div>
+                            <div id="menu_player_list_team_1" class="players_list"></div>
+                        </div>
+                        <div class="players_team players_team--2">
+                            <div class="players_team_head">
+                                <input id="menu_player_team_2_name" type="text" class="players_team_name" maxlength="30" onchange="setTeamName('team_2', this.value)">
+                                <span class="players_team_count" id="menu_player_team_2_count">0</span>
+                            </div>
+                            <div id="menu_player_list_team_2" class="players_list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 id="menu_player_unassigned_title" class="settings_group_title" hidden>menu_player_unassigned_title</h3>
+                <div id="menu_player_list" class="players_list"></div>
+                <p id="menu_player_list_empty" class="pk-empty">menu_player_list_empty</p>
+            </div>
+            <div class="pk-dialog__footer players_footer">
+                <button type="button" id="menu_player_auto_balance" class="pk-btn pk-btn--secondary pk-btn--lg" hidden onclick="autoBalanceTeams()">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg><span id="menu_player_auto_balance_text">menu_player_auto_balance_text</span>
+                </button>
+                <button type="button" id="menu_player_close" class="pk-btn pk-btn--primary pk-btn--lg" data-bs-dismiss="modal">menu_player_close</button>
+            </div>
+        </dialog>
+
+        <dialog class="pk-dialog pk-dialog--center pk-dialog--sm" id="modal_confirm" aria-labelledby="modal_confirm_message">
+            <div class="pk-dialog__body confirm_body">
+                <i class="pk-icon pk-icon--exclamation-triangle confirm_icon" aria-hidden="true"></i>
+                <p id="modal_confirm_message"></p>
+                <div class="confirm_actions">
+                    <button type="button" class="pk-btn pk-btn--secondary" data-bs-dismiss="modal" id="modal_confirm_cancel">modal_confirm_cancel</button>
+                    <button type="button" class="pk-btn pk-btn--primary" id="modal_confirm_ok">modal_confirm_ok</button>
+                </div>
+            </div>
+        </dialog>
+
+        <dialog class="pk-dialog pk-dialog--full-sm settings_modal" id="modal_settings" aria-labelledby="text_modal_settings">
+            <div class="pk-dialog__header settings_header">
+                <button type="button" class="pk-icon-btn settings_close" data-bs-dismiss="modal" aria-label="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                <h2 class="pk-dialog__title settings_title" id="text_modal_settings">text_modal_settings</h2>
+            </div>
+            <div class="pk-dialog__body settings_body">
+
+        <!-- Réglages (disposition de la maquette 1, style de la charte v2) : un groupe = un titre + une liste -->
+        <section class="settings_group">
+            <h3 class="settings_group_title" id="text_settings_bringue">text_settings_bringue</h3>
+            <div class="settings_list">
+                <div class="settings_row settings_row--stack">
+                    <div class="settings_row_head">
+                        <label class="settings_label" id="text_settings_min_sip" for="slider_sip_min">text_settings_min_sip</label>
+                        <span class="settings_value"><output id="slider_sip_min_value" for="slider_sip_min">slider_sip_min_value</output> <span id="text_settings_sip_min">text_settings_sip_min</span></span>
+                    </div>
+                    <input type="range" class="settings_range" id="slider_sip_min" min="1" max="10" oninput="changeSipSettings('min', this.value);">
+                </div>
+                <div class="settings_row settings_row--stack">
+                    <div class="settings_row_head">
+                        <label class="settings_label" id="text_settings_max_sip" for="slider_sip_max">text_settings_max_sip</label>
+                        <span class="settings_value"><output id="slider_sip_max_value" for="slider_sip_max">slider_sip_max_value</output> <span id="text_settings_sip_max">text_settings_sip_max</span></span>
+                    </div>
+                    <input type="range" class="settings_range" id="slider_sip_max" min="1" max="10" oninput="changeSipSettings('max', this.value);">
+                </div>
+                <div class="settings_row">
+                    <label class="settings_text" for="input_chug_enabled"><span class="settings_label" id="text_settings_chug">text_settings_chug</span><span class="settings_sub" id="text_settings_chug_sub">text_settings_chug_sub</span></label>
+                    <input class="pk-switch" id="input_chug_enabled" type="checkbox" role="switch" checked onclick="game.galopin.chug_enabled = this.checked">
+                </div>
+                <div class="settings_row">
+                    <label class="settings_text" for="input_virus_enabled"><span class="settings_label" id="text_settings_virus">text_settings_virus</span><span class="settings_sub" id="text_settings_virus_sub">text_settings_virus_sub</span></label>
+                    <input class="pk-switch" id="input_virus_enabled" type="checkbox" role="switch" checked onclick="game.galopin.virus_enabled = this.checked">
+                </div>
+                <div class="settings_row">
+                    <label class="settings_text" for="input_social_posting_enabled"><span class="settings_label" id="text_settings_social">text_settings_social</span><span class="settings_sub" id="text_settings_social_sub">text_settings_social_sub</span></label>
+                    <input class="pk-switch" id="input_social_posting_enabled" type="checkbox" role="switch" checked onclick="game.galopin.social_posting_enabled = this.checked">
+                </div>
+            </div>
+        </section>
+
+        <section class="settings_group">
+            <h3 class="settings_group_title" id="text_settings_display">text_settings_display</h3>
+            <div class="settings_list">
+                <div class="settings_row">
+                    <label class="settings_label" id="text_settings_language" for="input_language">text_settings_language</label>
+                    <select class="settings_select" id="input_language" onchange="updateCurrentLanguageString(this.value)">
+                        <option id="text_menu_lang_fr" value="fr">text_menu_lang_fr</option>
+                        <option id="text_menu_lang_en" value="en">text_menu_lang_en</option>
+                        <option id="text_menu_lang_de" value="de">text_menu_lang_de</option>
+                        <option id="text_menu_lang_es" value="es">text_menu_lang_es</option>
+                        <option id="text_menu_lang_it" value="it">text_menu_lang_it</option>
+                        <option id="text_menu_lang_pt" value="pt">text_menu_lang_pt</option>
+                    </select>
+                </div>
+                <div class="settings_row">
+                    <span class="settings_label" id="text_settings_dark_theme">text_settings_dark_theme</span>
+                    <div class="pk-seg" role="group" id="input_dark_mode_settings" aria-labelledby="text_settings_dark_theme">
+                        <button type="button" data-value="bright" id="text_settings_darkmode_light" onclick="changeDarkModeSettings(this.dataset.value); segChanged(this)">text_settings_darkmode_light</button>
+                        <button type="button" data-value="dark" id="text_settings_darkmode_dark" onclick="changeDarkModeSettings(this.dataset.value); segChanged(this)">text_settings_darkmode_dark</button>
+                        <button type="button" data-value="system" id="text_settings_darkmode_system" onclick="changeDarkModeSettings(this.dataset.value); segChanged(this)">text_settings_darkmode_system</button>
+                    </div>
+                </div>
+                <div class="settings_row">
+                    <span class="settings_text"><span class="settings_label" id="text_settings_card_display">text_settings_card_display</span><span class="settings_sub" id="text_settings_card_display_sub">text_settings_card_display_sub</span></span>
+                    <div class="pk-seg" role="group" id="input_card_solid" aria-labelledby="text_settings_card_display">
+                        <button type="button" data-value="false" id="text_settings_card_display_paper" onclick="changeCardSolid(false); segChanged(this)">text_settings_card_display_paper</button>
+                        <button type="button" data-value="true" id="text_settings_card_display_solid" onclick="changeCardSolid(true); segChanged(this)">text_settings_card_display_solid</button>
+                    </div>
+                </div>
+                <div class="settings_row">
+                    <span class="settings_text"><span class="settings_label" id="text_settings_text_size">text_settings_text_size</span><span class="settings_sub" id="text_settings_text_size_sub">text_settings_text_size_sub</span></span>
+                    <div class="pk-seg" role="group" id="input_text_size" aria-labelledby="text_settings_text_size">
+                        <button type="button" data-value="0.88" onclick="changeTextSize(this.dataset.value); segChanged(this)">A</button>
+                        <button type="button" data-value="1" onclick="changeTextSize(this.dataset.value); segChanged(this)">A+</button>
+                        <button type="button" data-value="1.12" onclick="changeTextSize(this.dataset.value); segChanged(this)">A++</button>
+                    </div>
+                </div>
+                <div class="settings_row">
+                    <label class="settings_text" for="input_color_display_animation"><span class="settings_label" id="text_settings_animation">text_settings_animation</span><span class="settings_sub" id="text_settings_animation_sub">text_settings_animation_sub</span></label>
+                    <input class="pk-switch" id="input_color_display_animation" type="checkbox" role="switch" onclick="changeReduceMotion(this.checked)">
+                </div>
+                <div class="settings_row">
+                    <label class="settings_text" for="input_color_display_settings"><span class="settings_label" id="text_settings_information_highlight">text_settings_information_highlight</span><span class="settings_sub" id="text_settings_information_highlight_sub">text_settings_information_highlight_sub</span></label>
+                    <input class="pk-switch" id="input_color_display_settings" type="checkbox" role="switch" checked onclick="changeClearInformationSettings(this.checked)">
+                </div>
+                <div class="settings_row">
+                    <label class="settings_label" id="text_settings_quotes_visualization" for="input_quotes_visualization">text_settings_quotes_visualization</label>
+                    <select class="settings_select" id="input_quotes_visualization" onchange="changeQuotesVisualization(this.value)">
+                        <option id="text_settings_quotes_visualization_none" value="none">text_settings_quotes_visualization_none</option>
+                        <option id="text_settings_quotes_visualization_italic" value="italic">text_settings_quotes_visualization_italic</option>
+                        <option id="text_settings_quotes_visualization_underline" value="underline">text_settings_quotes_visualization_underline</option>
+                        <option id="text_settings_quotes_visualization_highlight" value="highlight">text_settings_quotes_visualization_highlight</option>
+                        <option id="text_settings_quotes_visualization_white_on_black" value="white_on_black">text_settings_quotes_visualization_white_on_black</option>
+                        <option id="text_settings_quotes_visualization_black_on_white" value="black_on_white">text_settings_quotes_visualization_black_on_white</option>
+                    </select>
+                </div>
+                <div class="settings_row settings_row--preview">
+                    <p id="text_settings_quotes_visualization_playground" class="settings_preview"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="settings_group">
+            <h3 class="settings_group_title" id="text_settings_chaine">text_settings_chaine</h3>
+            <div class="settings_list">
+                <div class="settings_row">
+                    <label class="settings_label" id="text_settings_chaine_drinking" for="input_chaine_drinking">text_settings_chaine_drinking</label>
+                    <input class="pk-switch" id="input_chaine_drinking" type="checkbox" role="switch" onclick="changeChaineDrinking(this.checked)">
+                </div>
+                <div class="settings_row">
+                    <label class="settings_label" id="text_settings_chaine_difficulty_default_value" for="input_chaine_difficulty_default_value">text_settings_chaine_difficulty_default_value</label>
+                    <select class="settings_select" id="input_chaine_difficulty_default_value" onchange="changeChaineDifficultyDefaultValue(this.value)">
+                        <option id="input_chaine_difficulty_default_value_progressive" value="progressive">progressive</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                </div>
+                <div class="settings_row">
+                    <label class="settings_label" id="text_settings_chaine_difficulty_selected" for="input_chaine_difficulty_selected">text_settings_chaine_difficulty_selected</label>
+                    <select class="settings_select" id="input_chaine_difficulty_selected" onchange="changeChaineDifficultySelected(this.value)">
+                        <option id="input_chaine_difficulty_selected_progressive" value="progressive">progressive</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                </div>
+                <div class="settings_row">
+                    <label class="settings_label" id="text_settings_chaine_max_chain" for="input_chaine_max_chain">text_settings_chaine_max_chain</label>
+                    <select class="settings_select" id="input_chaine_max_chain" onchange="changeChaineMaxChain(this.value)">
+                        <option value="none" id="input_chaine_max_chain_none">none</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                    </select>
+                </div>
+                <div class="settings_row">
+                    <label class="settings_label" id="text_settings_chaine_tie" for="input_chaine_tie">text_settings_chaine_tie</label>
+                    <select class="settings_select" id="input_chaine_tie" onchange="changeChaineTieBehaviour(this.value)">
+                        <option id="text_settings_chaine_tie_strongest_link" value="strongest_link">strongest_link</option>
+                        <option id="text_settings_chaine_tie_weakest" value="weakest">weakest</option>
+                    </select>
+                </div>
+                <div class="settings_row">
+                    <label class="settings_label" id="text_settings_chaine_text_size" for="input_chaine_text_size">text_settings_chaine_text_size</label>
+                    <select class="settings_select" id="input_chaine_text_size" onchange="chaineChangeTextSize(this.value)">
+                        <option id="input_chaine_text_size_small" value="small">small</option>
+                        <option id="input_chaine_text_size_normal" value="normal">normal</option>
+                        <option id="input_chaine_text_size_big" value="big">big</option>
+                    </select>
+                </div>
+                <div class="settings_row">
+                    <label class="settings_label" id="text_input_chaine_soundtrack" for="input_chaine_soundtrack">text_input_chaine_soundtrack</label>
+                    <input class="pk-switch" id="input_chaine_soundtrack" type="checkbox" role="switch" onclick="global.audio_enabled = this.checked">
+                </div>
+            </div>
+        </section>
+
+        <section class="settings_group">
+            <h3 class="settings_group_title" id="text_settings_packs_title">text_settings_packs_title</h3>
+            <div class="settings_list">
+                <button id="galopin_advanced_settings_collapse_header" type="button" class="settings_row settings_row--link" onclick="switchModal('modal_settings', 'modal_external_db')"><span class="settings_text"><span class="settings_label" id="text_settings_external_db">text_settings_external_db</span><span class="settings_sub" id="text_settings_external_db_sub">text_settings_external_db_sub</span></span><svg class="settings_chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
+        </section>
+
+        <section id="settings_quiz_section" class="settings_group" hidden>
+            <h3 class="settings_group_title"><span id="text_settings_quiz">text_settings_quiz</span> <span class="settings_badge">Alpha</span></h3>
+            <div class="settings_list">
+                <div class="settings_row">
+                    <label class="settings_label" id="text_settings_quiz_answer_display" for="input_quiz_answer_display">text_settings_quiz_answer_display</label>
+                    <select class="settings_select" id="input_quiz_answer_display" onchange="changeQuizAnswerDisplay(this.value)">
+                        <option id="text_settings_quiz_answer_display_click" value="click">click</option>
+                        <option id="text_settings_quiz_answer_display_visible" value="visible">visible</option>
+                    </select>
+                </div>
+            </div>
+            <h4 class="settings_group_title" id="text_settings_quiz_packs">text_settings_quiz_packs</h4>
+            <div class="settings_list" id="settings_quiz_pack_list"></div>
+        </section>
+
+        <section class="settings_group">
+            <h3 class="settings_group_title" id="text_settings_others">text_settings_others</h3>
+            <div id="debug_tools_placeholder" hidden></div>
+            <div class="settings_list">
+                <button type="button" class="settings_row settings_row--link" id="settings_prevention_row" onclick="switchModal('modal_settings', 'safety_and_cookie_modal')"><span class="settings_label" id="text_prevention_panel">text_prevention_panel</span><svg class="settings_chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+                <a class="settings_row settings_row--link" id="text_gamemode_menu" href="https://github.com/difabiolorenzo/galopin/" target="_blank" rel="noopener"><span class="settings_label">GitHub</span><svg class="settings_chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+                <a class="settings_row settings_row--link" href="https://github.com/difabiolorenzo/galopin/issues" target="_blank" rel="noopener"><span class="settings_label" id="text_settings_information_signal_bug">text_settings_information_signal_bug</span><svg class="settings_chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+                <button id="text_settings_delete_cookies" type="button" class="settings_row settings_row--danger" onclick="deleteAllCookies()">text_settings_information_delete_cookies</button>
+            </div>
+        </section>
+
+        <p class="settings_version"><a id="galopin_version_menu" href="https://github.com/difabiolorenzo/galopin/commits/master" target="_blank" rel="noopener">Galopin</a></p>
+
+            </div>
+        </dialog>
+
+        <dialog class="pk-dialog pk-dialog--full-sm settings_modal" id="modal_external_db" aria-labelledby="text_modal_external_db_link">
+            <div class="pk-dialog__header settings_header">
+                <button type="button" class="pk-icon-btn settings_close" data-bs-dismiss="modal" aria-label="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                <h2 class="pk-dialog__title settings_title" id="text_modal_external_db_link">text_modal_external_db_link</h2>
+            </div>
+            <div class="pk-dialog__body settings_body">
+                <div class="db_manager_layout">
+
+                    <!-- Navigation : onglets en sélecteur segmenté (.pk-seg--tabs) -->
+                    <div class="pk-seg pk-seg--tabs" id="external_db_pills" role="tablist">
+                        <button id="external_db_tab_manager" class="active" data-bs-toggle="pill" data-bs-target="#pane_db_manager" type="button" role="tab" aria-controls="pane_db_manager" aria-selected="true">
+                            <i class="pk-icon pk-icon--list-ul" aria-hidden="true"></i> <span id="text_db_manager_db_manager">text_db_manager_db_manager</span>
+                        </button>
+                        <button id="external_db_tab_explorer" data-bs-toggle="pill" data-bs-target="#pane_db_explorer" type="button" role="tab" aria-controls="pane_db_explorer" aria-selected="false" tabindex="-1">
+                            <i class="pk-icon pk-icon--table" aria-hidden="true"></i> <span id="text_db_manager_text_list">text_db_manager_text_list</span>
+                        </button>
+                        <button id="external_db_tab_import" data-bs-toggle="pill" data-bs-target="#pane_db_import" type="button" role="tab" aria-controls="pane_db_import" aria-selected="false" tabindex="-1">
+                            <i class="pk-icon pk-icon--arrow-left-right" aria-hidden="true"></i> <span id="text_db_manager_import_export">text_db_manager_import_export</span>
+                        </button>
+                    </div>
+
+                    <div class="tab-content db-tab-content" id="external_db_tabcontent">
+
+                        <!-- Gestionnaire de bases de données -->
+                        <div class="tab-pane fade show active" id="pane_db_manager" role="tabpanel" aria-labelledby="external_db_tab_manager">
+                            <div class="settings_list">
+                                <div class="settings_row">
+                                    <label class="settings_label" for="input_pack_language"><span id="text_pack_language">text_pack_language</span></label>
+                                    <select class="settings_select" id="input_pack_language" onchange="changePackLanguage(this.value)">
+                                        <option id="input_pack_language_current" value="current">input_pack_language_current</option>
+                                        <option value="fr">FR</option>
+                                        <option value="en">EN</option>
+                                        <option value="es">ES</option>
+                                        <option value="it">IT</option>
+                                        <option value="de">DE</option>
+                                        <option value="pt">PT</option>
+                                        <option id="input_pack_language_all" value="all">input_pack_language_all</option>
+                                    </select>
+                                </div>
+                                <div class="settings_row">
+                                    <label class="settings_label" for="input_show_experimental_packs"><span id="text_show_experimental_packs">text_show_experimental_packs</span></label>
+                                    <input class="pk-switch" role="switch" id="input_show_experimental_packs" type="checkbox" onchange="showExperimentalPacks()">
+                                </div>
+                            </div>
+                            <label class="pk-sr" id="db_search_input_label" for="db_search_input">db_search_input_label</label>
+                            <input id="db_search_input" type="search" class="pk-input db_search_input" autocomplete="off" aria-describedby="db_search_status" oninput="filterDBList()">
+                            <p id="db_search_status" class="db_search_status" role="status"></p>
+                            <ul class="settings_list db_list" id="modal_db_list"></ul>
+                        </div>
+
+                        <!-- Explorer les lignes -->
+                        <div class="tab-pane fade" id="pane_db_explorer" role="tabpanel" aria-labelledby="external_db_tab_explorer">
+                            <select id="db_explorer_list_select" class="pk-input pk-select" onchange="refreshExplorerList(this.value)">
+                                <option value=""></option>
+                            </select>
+                            <div id="db_explorer_list_list"></div>
+                        </div>
+
+                        <!-- Import / Export -->
+                        <div class="tab-pane fade" id="pane_db_import" role="tabpanel" aria-labelledby="external_db_tab_import">
+                            <div>
+                                <div class="db_import_block">
+                                    <h3 id="text_db_import_url" class="settings_group_title">text_db_import_url</h3>
+                                    <form id="external_db_form" class="players_add" action="javascript:void(0);" onsubmit="externalDBLinkFromtTextInput(); return false;">
+                                        <label class="pk-sr" id="external_db_input_label" for="external_db_input">Importer via un lien</label>
+                                        <input id="external_db_input" type="text" class="pk-input players_add_input" placeholder="external_db_input" oninput="setExternalDBUrlError('')">
+                                        <button id="external_db_add_button" type="submit" class="players_add_btn"><i class="pk-icon pk-icon--plus"></i></button>
+                                    </form>
+                                    <p id="external_db_input_error" class="db_field_error" role="alert"></p>
+                                </div>
+                                <div class="db_import_block">
+                                    <h3 id="text_db_import_file" class="settings_group_title">text_db_import_file</h3>
+                                    <input type="file" id="external_db_file_input" class="db_file_input" aria-labelledby="text_db_import_file" accept=".json">
+                                    <div id="external_db_file_status" role="status"></div>
+                                </div>
+                            </div>
+
+                            <div id="db_manager_experimental_section" hidden>
+                                <div>
+                                    <h3 id="text_db_manager_model" class="settings_group_title">text_db_manager_model</h3>
+                                    <div class="db_template_row">
+                                        <button class="pk-btn pk-btn--secondary pk-btn--sm" onclick="downloadCustomDBBringueTamplate()">
+                                            <i class="pk-icon pk-icon--download"></i>
+                                            <span id="modal_external_db_download_bringue_template"></span>
+                                        </button>
+                                    </div>
+                                    <div class="db_template_row">
+                                        <button class="pk-btn pk-btn--secondary pk-btn--sm" onclick="downloadCustomDBNeverDoneTamplate()">
+                                            <i class="pk-icon pk-icon--download"></i>
+                                            <span id="modal_external_db_download_je_n_ai_jamais_template"></span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </dialog>
+
+        <dialog class="pk-dialog pk-dialog--center" id="modal_sentence_modifier" aria-labelledby="text_modal_sentence_modifier">
+            <div class="pk-dialog__header">
+            <h2 class="pk-dialog__title" id="text_modal_sentence_modifier">text_modal_sentence_modifier</h2>
+            <button type="button" class="pk-icon-btn" data-bs-dismiss="modal" aria-label="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div class="pk-dialog__body">
+                <p id="modal_sentence_modifier_sentence"></p>
+                <div>
+                    <div id="modal_sentence_modifier_value_placeholder"></div>
+                </div>
+            </div>
+            <div class="pk-dialog__footer">
+                <button type="button" class="pk-btn pk-btn--danger" id="modal_sentence_modifier_end_debug" data-bs-dismiss="modal" onclick="DEBUG_carthage(false)">modal_sentence_modifier_end_debug</button>
+                <button type="button" class="pk-btn pk-btn--secondary" id="modal_sentence_modifier_next_button" data-bs-dismiss="modal" onclick="incrementCycleID()">modal_sentence_modifier_next_button</button>
+                <button type="button" class="pk-btn pk-btn--primary" id="modal_sentence_modifier_modify_button" data-bs-dismiss="modal" onclick="rewriteSentence()">modal_sentence_modifier_modify_button</button>
+            </div>
+        </dialog>
+
+        <dialog class="pk-dialog history_sheet settings_modal" id="modal_sentence_list" aria-labelledby="modal_sentence_list_title">
+            <div class="pk-dialog__header settings_header">
+                <button type="button" class="pk-icon-btn settings_close" data-bs-dismiss="modal" aria-label="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                <h2 id="modal_sentence_list_title" class="pk-dialog__title settings_title">modal_sentence_list_title</h2>
+            </div>
+            <div class="pk-dialog__body settings_body">
+                <ol id="modal_sentence_list_content" class="history_list"></ol>
+            </div>
+        </dialog>
+
+        <dialog class="pk-dialog history_sheet settings_modal" id="modal_quiz_history" aria-labelledby="modal_quiz_history_title">
+            <div class="pk-dialog__header settings_header">
+                <button type="button" class="pk-icon-btn settings_close" data-bs-dismiss="modal" aria-label="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                <h2 id="modal_quiz_history_title" class="pk-dialog__title settings_title">modal_quiz_history_title</h2>
+            </div>
+            <div class="pk-dialog__body settings_body">
+                <ol id="quiz_history_list" class="history_list"></ol>
+            </div>
+        </dialog>
+
+        <main id="principal" tabindex="-1">
+        <section class="page dark_affected" id="menu" tabindex="-1" aria-label="page_home">
+            <div id="menu_header">
+                <h1 id="gamename_menu" class="gamename">GALOPIN</h1>
+                <div class="pk-row" role="group">
+                    <button id="galopin_settings_collapse_header" type="button" class="pk-icon-btn" data-bs-toggle="modal" data-bs-target="#modal_settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg></button>
+                </div>
+            </div>
+
+            <!-- Joueurs autour de la table, en tickets (charte v2) -->
+            <div id="menu_players">
+                <div class="menu_players_head">
+                    <p class="pk-label"><span id="text_menu_players_title">text_menu_players_title</span> · <span id="menu_players_count">0</span></p>
+                    <button id="text_menu_players_edit" type="button" class="menu_link" data-bs-toggle="modal" data-bs-target="#modal_player_menu">text_menu_players_edit</button>
+                </div>
+                <div class="menu_tickets">
+                    <div id="menu_player_tickets" class="contents"></div>
+                    <button id="text_menu_ticket_add" type="button" class="pk-chip pk-chip--add" data-bs-toggle="modal" data-bs-target="#modal_player_menu">text_menu_ticket_add</button>
+                </div>
+                <p id="menu_players_empty" class="pk-empty pk-empty--quiet">menu_players_empty</p>
+            </div>
+
+            <!-- <label for="avatar">Fichier CSV</label>
+            <input type="file" id="input_csv" name="avatar" accept=".csv"/> -->
+
+
+            <div id="navbar_menu">
+                <ul class="nav" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link pk-tile pk-tile--accent pk-tile--hero active" id="nav_menu_link_bringue" data-bs-toggle="tab" data-bs-target="#tab_pane_bringue" type="button" role="tab" aria-controls="tab_pane_bringue" aria-selected="true"><span class="menu_tile_head"><span class="pk-tile__title" id="nav_menu_link_bringue_title">nav_menu_link_bringue</span><span class="pk-tile__badge" hidden id="nav_menu_link_bringue_badge"></span></span><span class="pk-tile__sub" id="nav_menu_link_bringue_sub">tile_sub_bringue</span></button>
+                    </li>
+                    <li id="nav_menu_never" class="nav-item" hidden role="presentation">
+                        <button class="nav-link pk-tile pk-tile--pink" id="nav_menu_link_never" data-bs-toggle="tab" data-bs-target="#tab_pane_never" type="button" role="tab" aria-controls="tab_pane_never" aria-selected="false"><span class="pk-tile__title" id="nav_menu_link_never_title">nav_menu_link_never</span><span class="pk-tile__sub" id="nav_menu_link_never_sub">tile_sub_never</span></button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link pk-tile pk-tile--cobalt" id="nav_menu_link_chaine" data-bs-toggle="tab" data-bs-target="#tab_pane_chaine" type="button" role="tab" aria-controls="tab_pane_chaine" aria-selected="false"><span class="pk-tile__title" id="nav_menu_link_chaine_title">nav_menu_link_chaine</span><span class="pk-tile__sub" id="nav_menu_link_chaine_sub">tile_sub_chaine</span></button>
+                    </li>
+                    <li id="nav_menu_quiz" class="nav-item" hidden role="presentation">
+                        <button class="nav-link pk-tile pk-tile--night" id="nav_menu_link_quiz" data-bs-toggle="tab" data-bs-target="#tab_pane_quiz" type="button" role="tab" aria-controls="tab_pane_quiz" aria-selected="false"><span class="pk-tile__title" id="nav_menu_link_quiz_title">nav_menu_link_quiz</span><span class="pk-tile__sub" id="nav_menu_link_quiz_sub">tile_sub_quiz</span></button>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="tab-content" id="menu_panel">
+                <div class="menu_panel_bar">
+                    <button type="button" class="pk-icon-btn" id="menu_panel_back" onclick="closeMenuPanel()" aria-label="menu_panel_back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                </div>
+                
+                <div class="tab-pane show active" id="tab_pane_bringue" role="tabpanel" aria-labelledby="nav_menu_link_bringue">
+                    <h2 class="menu_panel_title" id="text_gamemode_bringue">text_gamemode_bringue</h2>
+                    <div id="gamemode_bringue_db_list" class="menu_pack_list"></div>
+                    <button type="button" class="pk-btn pk-btn--primary pk-btn--lg pk-btn--block menu_play_button" id="gamemode_bringue_play" onclick="startSelectedPacks('gamemode_bringue_db_list')" disabled></button>
+                </div>
+
+                <div class="tab-pane" id="tab_pane_never" role="tabpanel" aria-labelledby="nav_menu_link_never">
+                    <h2 class="menu_panel_title" id="text_gamemode_je_n_ai_jamais">text_gamemode_je_n_ai_jamais</h2>
+                    <div id="gamemode_je_n_ai_jamais_db_list" class="menu_pack_list"></div>
+                    <button type="button" class="pk-btn pk-btn--primary pk-btn--lg pk-btn--block menu_play_button" id="gamemode_je_n_ai_jamais_play" onclick="startSelectedPacks('gamemode_je_n_ai_jamais_db_list')" disabled></button>
+                </div>
+
+                <div class="tab-pane" id="tab_pane_chaine" role="tabpanel" aria-labelledby="nav_menu_link_chaine">
+                    <h2 class="menu_panel_title" id="text_chaine_rule_header">chaine</h2>
+                    <div id="chaine_rule">
+                        <p id="text_chaine_rule_1">text_chaine_rule_1</p>
+                        <p id="text_chaine_rule_2">text_chaine_rule_2</p>
+                        <p id="text_chaine_rule_3">text_chaine_rule_3</p>
+                        <p id="text_chaine_rule_4">text_chaine_rule_4</p>
+                    </div>
+                    <div id="chaine_menu_difficulty">
+                        <label id="text_menu_chaine_difficulty" for="input_chaine_difficulty_menu">text_menu_chaine_difficulty</label>
+                        <select class="pk-input pk-select" id="input_chaine_difficulty_menu" onchange="changeChaineDifficultySelected(this.value)">
+                            <option value="progressive">progressive</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
+                    <button type="button" class="pk-btn pk-btn--primary pk-btn--lg pk-btn--block menu_play_button" id="chaine_start_button" onclick="launchChaine()">start</button>
+                </div>
+
+                
+                <div class="tab-pane" id="tab_pane_quiz" role="tabpanel" aria-labelledby="nav_menu_link_quiz">
+                    <h2 class="quiz_panel_title" id="text_gamemode_quiz_title">text_gamemode_quiz_title</h2>
+                
+                    <p id="text_gamemode_quiz_subtitle_1">text_gamemode_quiz_subtitle_1</p>
+                    
+                    <h3 id="quiz_player_picker_title"></h3>
+                    <div id="quiz_player_picker"></div>
+                        <div id="gamemode_quiz_db_list">
+                            <button class="btn-quiz btn-quiz-primary" id="quiz_gamemode_type_premier_a_9" onclick="selectQuizGamemodeType('premier_a_9')">quiz_gamemode_type_premier_a_9</button>
+                            <button class="btn-quiz btn-quiz-primary" id="quiz_gamemode_type_theme_a_4" onclick="selectQuizGamemodeType('theme_a_4')">quiz_gamemode_type_theme_a_4</button>
+                            <button class="btn-quiz btn-quiz-primary" id="quiz_gamemode_type_duel" onclick="selectQuizGamemodeType('duel')">quiz_gamemode_type_duel</button>
+                            <button class="btn-quiz btn-quiz-primary" id="quiz_gamemode_type_mort_subite" onclick="selectQuizGamemodeType('mort_subite')">quiz_gamemode_type_mort_subite</button>
+                        </div>
+                    </div>
+                </div>
+                
+            </section>
+
+        <section class="page dark_affected black" id="galopin" tabindex="-1" aria-label="page_game" hidden>
+            <div id="game_content">
+                <div id="galopin_topbar">
+                    <button id="text_game_quit_topbar" type="button" class="ingame_btn ingame_btn--icon" onclick="exitGame()" aria-label="text_game_quit_topbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                    <div id="galopin_progress">
+                        <div id="game_cycle_progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                            <div id="game_cycle_progress_bar"></div>
+                        </div>
+                        <div class="galopin_progress_line">
+                            <span id="game_cycle_count">-</span>
+                            <span id="galopin_gamemode_infos"></span>
+                            <span id="galopin_bdd_infos"></span>
+                        </div>
+                    </div>
+                    <button id="game_theme_button" type="button" class="ingame_btn ingame_btn--icon" onclick="toggleTheme()" aria-label="game_theme_button"><svg class="icon_theme_dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg><svg class="icon_theme_light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+                    <button id="game_settings_button" type="button" class="ingame_btn ingame_btn--icon" data-bs-toggle="modal" data-bs-target="#modal_settings" aria-label="game_settings_button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg></button>
+                    <button id="text_game_player_menu" type="button" class="ingame_btn ingame_btn--icon" data-bs-toggle="modal" data-bs-target="#modal_player_menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.6 3 2.4 3.5 5.2"/></svg></button>
+                </div>
+                <div id="ingame_content">
+                    <div id="ingame_table">
+                        <div id="ingame_card">
+                            <p id="text_ingame_title" hidden></p>
+                            <div id="ingame_text">
+                                <div id="ingame_sentence" aria-live="polite" onclick="userActionClickSentence()"></div>
+                            </div>
+                            <p id="ingame_more" aria-hidden="true">↓</p>
+                            <div id="ingame_card_foot"><span id="ingame_card_pack"></span><span id="ingame_card_id"></span></div>
+                        </div>
+                    </div>
+                    <div id="ingame_option_screens" hidden>
+                        <div id="ingame_ready_screen" hidden>
+                            <p id="text_game_ready">text_game_ready</p>
+                            <div class="pk-row pk-row--wrap pk-row--center">
+                                <button id="text_game_start_button" type='submit' class='ingame_btn ingame_btn--filled ingame_btn--lg' onclick='startGame()'>text_game_start_button</button>
+                                <button id="text_game_teams_ready" type="button" class="ingame_btn ingame_btn--outline ingame_btn--lg" hidden data-bs-toggle="modal" data-bs-target="#modal_player_menu">text_game_teams_ready</button>
+                                <button id="text_game_quit_ready" type="button" class="ingame_btn ingame_btn--outline ingame_btn--lg" onclick="exitGame()">text_game_quit_ready</button>
+                            </div>
+                        </div>
+                        <!-- Fin de partie : l'addition, en ticket de caisse (maquette 2, .pk-receipt) -->
+                        <div id="ingame_replay_screen" hidden>
+                            <p class="pk-label receipt_kicker" id="text_game_endgame">text_game_endgame</p>
+                            <h2 class="receipt_headline" id="game_receipt_headline"></h2>
+                            <div class="pk-receipt" id="game_receipt"></div>
+                            <div class="receipt_actions">
+                                <button id="text_game_restart" type='submit' class='pk-btn pk-btn--primary pk-btn--lg pk-btn--block' onclick='restartGame()'>text_game_restart</button>
+                                <button id="text_game_quit" type="submit" class="ingame_btn ingame_btn--outline ingame_btn--lg" onclick="exitGame()">text_game_quit</button>
+                                <button id="text_game_teams_replay" type="button" class="ingame_btn ingame_btn--outline ingame_btn--lg" hidden data-bs-toggle="modal" data-bs-target="#modal_player_menu">text_game_teams_replay</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="navigation_arrows" role="group">
+                    <button disabled type="button" class="ingame_btn ingame_btn--nav" id="game_cycle_previous_button" onclick="decrementCycleID()" aria-label="game_cycle_previous_button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                    <button disabled type="button" class="ingame_btn ingame_btn--next" id="game_cycle_next_button" onclick="incrementCycleID();"><span id="text_game_next">text_game_next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                    <button disabled type="button" class="ingame_btn ingame_btn--nav" id="game_history_button" onclick="displaySentenceList()" aria-label="game_history_button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+                </div>
+                <aside id="ingame_history" aria-labelledby="ingame_history_title">
+                    <h2 id="ingame_history_title" class="pk-label">ingame_history_title</h2>
+                    <ol id="ingame_history_list" class="history_list"></ol>
+                    <p id="ingame_history_empty" class="pk-empty pk-empty--quiet">ingame_history_empty</p>
+                </aside>
+                <p id="ingame_kbd_hint" aria-hidden="true"><kbd>←</kbd> <span id="ingame_kbd_prev">ingame_kbd_prev</span> <kbd>→</kbd> <kbd>␣</kbd> <span id="ingame_kbd_next">ingame_kbd_next</span></p>
+                
+            </div>
+
+            <template id="quiz_sentence_template">
+                <div class="quiz_card_head">
+                    <span class="quiz_player"></span>
+                    <span class="quiz_difficulty"></span>
+                    <span class="quiz_sips"></span>
+                </div>
+                <div class="quiz_question"></div>
+                <span class="quiz_reponse" hidden></span>
+                <ul class="quiz_infos" hidden></ul>
+                <button type="button" class="quiz_reveal_btn" hidden aria-pressed="false" onclick="event.stopPropagation(); toggleQuizAnswer()"><span class="quiz_reveal_show">?</span><svg class="quiz_reveal_hide" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.2A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-2.6 3.2M6.6 6.6C4.3 8.1 3 12 3 12s4 6 9 6a9.4 9.4 0 0 0 4.4-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button>
+            </template>
+        </section>
+        
+        
+        <!-- Manches Question : page et moteur propres (quiz.js), habillage « télé » quel que soit le thème -->
+        <section class="page" id="quiz" tabindex="-1" aria-label="quiz" hidden>
+            <div id="quiz_topbar">
+                <button id="quiz_quit_button" type="button" class="ingame_btn ingame_btn--icon" onclick="quitQuizManche()" aria-label="quiz_quit_button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                <h1 id="quiz_manche_title"></h1>
+                <button id="quiz_history_button" type="button" class="ingame_btn ingame_btn--icon" onclick="showQuizHistory()" aria-label="quiz_history_button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
+                <button id="quiz_sound_button" type="button" class="ingame_btn ingame_btn--icon" onclick="toggleQuizSound()" aria-label="quiz_sound_button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="quiz_sound_on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="quiz_sound_off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+            </div>
+            <div id="quiz_question_zone">
+                <div id="quiz_question_card" aria-live="polite"></div>
+            </div>
+            <div id="quiz_actions">
+                <div id="quiz_score_panel" hidden>
+                    <div id="quiz_players_scores" class="quiz_players_scores" hidden></div>
+                    <div id="quiz_progression_bar" class="quiz_progression_bar" hidden></div>
+                    <p id="quiz_score_timer" hidden></p>
+                    <p id="quiz_score_text"></p>
+                    <div class="quiz_btn_row">
+                        <button type="button" class="btn-quiz btn-quiz-success" hidden id="quiz_ff_take" onclick="chooseQuizFaceHand(true)">quiz_ff_take</button>
+                        <button type="button" class="btn-quiz btn-quiz-primary" hidden id="quiz_ff_leave" onclick="chooseQuizFaceHand(false)">quiz_ff_leave</button>
+                        <button type="button" class="btn-quiz btn-quiz-success" id="quiz_validate_good" onclick="validateQuizAnswer(true)" disabled>quiz_validate_good</button>
+                        <button type="button" class="btn-quiz btn-quiz-danger" id="quiz_validate_bad" onclick="validateQuizAnswer(false)" disabled>quiz_validate_bad</button>
+                        <button type="button" class="btn-quiz btn-quiz-primary" hidden id="quiz_next_question" onclick="nextQuizQuestion()">quiz_next_question</button>
+                    </div>
+                </div>
+            </div>
+            <div id="quiz_end" hidden>
+                <h2 id="quiz_end_title" tabindex="-1"></h2>
+                <ol id="quiz_end_ranking"></ol>
+                <p id="quiz_end_count"></p>
+                <div class="quiz_btn_row">
+                    <button type="button" class="btn-quiz btn-quiz-success" id="quiz_end_restart" onclick="replayQuizManche()">quiz_end_restart</button>
+                    <button type="button" class="btn-quiz btn-quiz-primary" id="quiz_end_history" onclick="showQuizHistory()">quiz_end_history</button>
+                    <button type="button" class="btn-quiz btn-quiz-primary" id="quiz_end_quit" onclick="exitGame()">quiz_end_quit</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="page dark_affected black" id="chaine" tabindex="-1" aria-label="settings_chaine" hidden>
+            <div id="chaine_content" class="chaine_screen" hidden>
+                <div class="chaine_bar">
+                    <button type="button" id="chaine_stop_button" class="chaine_icon_btn" onclick="quitChaine()" aria-label="quit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                    <h2 class="chaine_title" id="text_chaine_title">chaine</h2>
+                    <span class="chaine_bar_info" id="chaine_difficulty_info"></span>
+                </div>
+                <div class="chaine_board">
+                    <div class="chaine_ladder">
+                        <svg id="chaine_links" class="chaine_links" viewBox="0 0 118 261" role="img" aria-label=""></svg>
+                        <span class="chaine_ladder_caption"><span id="ingame_chaine_score_sip">0</span> <span id="ingame_chaine_text_sip">ingame_chaine_text_sip</span></span>
+                    </div>
+                    <div class="chaine_board_side">
+                        <div class="chaine_clock" id="chaine_clock" role="img" aria-label="" onclick="DEBUG_chaine_add5sec()">
+                            <svg id="chaine_clock_ticks" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                            <span id="ingame_chaine_time" aria-hidden="true">1:00</span>
+                        </div>
+                        <div class="chaine_counts">
+                            <span class="chaine_count chaine_count--bank"><span id="ingame_chaine_score_bank" class="chaine_count_value">0</span> <span id="ingame_chaine_text_bank" class="chaine_count_label">ingame_chaine_text_bank</span></span>
+                            <span class="chaine_count"><span id="ingame_chaine_score_questions_asked" class="chaine_count_value">0</span> <span id="ingame_chaine_text_questions_asked" class="chaine_count_label">ingame_chaine_text_questions_asked</span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chaine_turn">
+                    <span id="ingame_chaine_current_player" class="chaine_player"></span>
+                    <span id="ingame_chaine_next_player" class="chaine_next"></span>
+                </div>
+                <div id="chaine_card" class="chaine_card" aria-live="polite">
+                    <span id="chaine_card_meta" class="chaine_card_meta"></span>
+                    <span id="chaine_question">Question</span>
+                    <span id="chaine_reponse">Réponse</span>
+                    <span id="chaine_infos"></span>
+                </div>
+                <div class="chaine_actions">
+                    <button type="button" id="ingame_chaine_current_button_wrong" class="chaine_btn chaine_btn--wrong" onclick="chaineWrong()">WRONG</button>
+                    <button type="button" id="ingame_chaine_current_button_bank" class="chaine_btn chaine_btn--bank" onclick="chaineBank()"><span id="ingame_chaine_text_bank_button">BANK</span> <span id="ingame_chaine_bank_gain" class="chaine_btn_gain"></span></button>
+                    <button type="button" id="ingame_chaine_current_button_correct" class="chaine_btn chaine_btn--correct" onclick="chaineCorrect()">CORRECT</button>
+                </div>
+            </div>
+            <div id="chaine_ending" class="chaine_screen" hidden>
+                <div class="chaine_bar">
+                    <button type="button" id="chaine_ending_quit_button" class="chaine_icon_btn" onclick="quitChaine()" aria-label="quit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                    <h2 class="chaine_title" id="text_chaine_game_ended">Fin de partie</h2>
+                </div>
+                <svg class="chaine_broken" viewBox="0 0 350 70" aria-hidden="true"><ellipse class="is-on" cx="28" cy="35" rx="22" ry="13"/><rect class="is-on" x="51" y="20" width="8" height="30" rx="4"/><ellipse class="is-on" cx="82" cy="35" rx="22" ry="13"/><rect class="is-on" x="105" y="20" width="8" height="30" rx="4"/><ellipse class="is-on" cx="136" cy="35" rx="22" ry="13"/><rect class="is-current" x="162" y="14" width="8" height="30" rx="4" transform="rotate(-28 166 29)"/><rect class="is-current" x="180" y="26" width="8" height="30" rx="4" transform="rotate(-28 184 41)"/><ellipse cx="214" cy="35" rx="22" ry="13"/><rect x="237" y="20" width="8" height="30" rx="4"/><ellipse cx="268" cy="35" rx="22" ry="13"/><rect x="291" y="20" width="8" height="30" rx="4"/><ellipse cx="322" cy="35" rx="22" ry="13"/></svg>
+                <p id="text_chaine_tie_beaviour_rule" class="chaine_verdict">text_chaine_tie_beaviour_rule</p>
+                <div class="chaine_ticket">
+                    <div class="chaine_ticket_bank">
+                        <span id="chaine_ending_bank" class="chaine_ticket_big">0</span>
+                        <span id="chaine_ending_bank_label"></span>
+                    </div>
+                    <div class="chaine_ticket_line"></div>
+                    <div class="chaine_ticket_row"><span id="text_chaine_strongest">text_chaine_strongest</span><span id="chaine_ending_strongest"></span></div>
+                    <div class="chaine_ticket_row"><span id="text_chaine_weakest">text_chaine_weakest</span><span id="chaine_ending_weakest"></span></div>
+                    <div class="chaine_ticket_line"></div>
+                    <div id="chaine_ending_question">
+                        <span id="text_chaine_last_question" class="chaine_ticket_label">text_chaine_last_question</span>
+                        <div id="chaine_ending_question_text"></div>
+                        <div id="chaine_ending_answer_block" hidden>
+                            <div id="chaine_ending_answer_text"></div>
+                        </div>
+                        <button id="chaine_ending_answer_button" type="button" class="chaine_link_btn" onclick="toggleChaineEndingAnswer()">Voir la réponse</button>
+                    </div>
+                </div>
+                <div id="chaine_analytics" class="chaine_stats" hidden></div>
+                <div class="chaine_end_actions">
+                    <button type="button" id="chaine_stats_button" class="chaine_btn chaine_btn--ghost" onclick="toggleChaineStats()" aria-expanded="false" aria-controls="chaine_analytics">chaine_stats_button</button>
+                    <button type="button" id="chaine_restart_same_button" class="chaine_btn chaine_btn--bank" onclick="restartChaine('same')">Rejouer</button>
+                </div>
+                <button type="button" id="chaine_restart_choose_button" class="chaine_link_btn chaine_link_btn--center" onclick="restartChaine('choose')">Changer la difficulté</button>
+            </div>
+        </section>
+        </main>
+        <div id="toast_container" class="pk-toasts"></div>
+        <div id="pack_loading" class="pk-loading" role="status" hidden><span class="pk-spinner" aria-hidden="true"></span><span id="pack_loading_text">pack_loading_text</span></div>
+    </body>
+</html>
